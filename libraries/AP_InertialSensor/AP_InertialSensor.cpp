@@ -43,7 +43,7 @@
 #include "AP_InertialSensor_ADIS16607.h"
 #include <AP_Scheduler/AP_Scheduler.h>
 #include "AP_InertialSensor_ZeroOne_FPGA_SCH16T.h"
-
+#include "AP_InertialSensor_IIS3DWB.h"
 /* Define INS_TIMING_DEBUG to track down scheduling issues with the main loop.
  * Output is on the debug console. */
 #ifdef INS_TIMING_DEBUG
@@ -1228,6 +1228,7 @@ AP_InertialSensor::detect_backends(void)
 #endif
 
 #if defined(HAL_INS_PROBE_LIST)
+
     // IMUs defined by IMU lines in hwdef.dat
     HAL_INS_PROBE_LIST;
 #if defined(HAL_SITL_INVENSENSEV3)
